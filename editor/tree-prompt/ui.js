@@ -1,3 +1,4 @@
+import { ko } from '../ko-labels.js'
 import modelURL from './english.bin?url&inline'
 import { rules } from '../../src/rules.js'
 import { loadEncoder } from './encoder.js'
@@ -30,7 +31,7 @@ function preview(target, { recipe, sources, patch }) {
   const list = document.createElement('dl')
   function row(label, value, colour) {
     const key = document.createElement('dt')
-    key.textContent = label
+    key.textContent = ko(label)
     const content = document.createElement('dd')
     content.textContent = value
     if (colour) content.style.setProperty('--colour', colour)
@@ -42,7 +43,7 @@ function preview(target, { recipe, sources, patch }) {
   }
   row('Bark', (sources.bark ?? full.species) + ' · ' + full.barkType, full.bark)
   row('Leaves', (sources.leaf ?? full.species) + ' · ' + full.shape, full.leaf)
-  row('Settings', full.height + ' m · ' + full.branches + ' branches · seed ' + full.seed)
+  row('Settings', full.height + ' m · ' + full.branches + '개 가지 · 시드 ' + full.seed)
   const edits = []
   for (const [key, value] of Object.entries(patch)) {
     if (['height', 'branches', 'seed', 'barkType'].includes(key)) continue
@@ -66,7 +67,7 @@ export function setupTreePrompt(generate) {
     draft = null
     if (!input.value.trim()) {
       output.textContent =
-        'Try an example or combine a description with exact values like “seed 42”, “18 branches” or “leafCurl=0.2”.'
+        '예시를 선택하거나 설명에 seed 42, 18 branches, leafCurl=0.2 같은 값을 넣어보세요.'
       return
     }
     try {
@@ -75,14 +76,16 @@ export function setupTreePrompt(generate) {
       draft = result.recipe
       submit.disabled = false
     } catch (error) {
-      output.textContent = error.message
+      output.textContent = error.message.startsWith('Describe one tree in English.')
+        ? '나무 한 그루를 영어로 설명하세요. 예: A tall pine with birch bark.'
+        : error.message
     }
   }
   $('describeTree').onclick = async () => {
     dialog.showModal()
     input.focus()
     if (!encoder) {
-      output.textContent = 'Loading local English model…'
+      output.textContent = '기기 내 영어 모델을 불러오는 중…'
       try {
         // Vite embeds the model in the standalone HTML. Dev mode may use
         // a local file URL. No remote model or inference request is needed.
@@ -91,7 +94,7 @@ export function setupTreePrompt(generate) {
           : new Uint8Array(await (await fetch(modelURL)).arrayBuffer())
         encoder = loadEncoder(data)
       } catch {
-        output.textContent = 'The local model could not load. Reopen the editor and try again.'
+        output.textContent = '기기 내 모델을 불러오지 못했습니다. 편집기를 다시 열어 시도하세요.'
         return
       }
     }

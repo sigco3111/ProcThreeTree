@@ -1,3 +1,4 @@
+import { ko } from './ko-labels.js'
 import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { studyReference, compareStudy } from '../src/studies/index.js'
@@ -40,8 +41,8 @@ function add(parent, tag, text, cls) {
 export function studyButton(name, open) {
   const button = document.createElement('button')
   button.id = 'fieldReview'
-  button.innerHTML = svg('TableProperties') + 'Field references'
-  add(button, 'span', label[studyReference(name).match])
+  button.innerHTML = svg('TableProperties') + '현장 참고 자료'
+  add(button, 'span', ko(label[studyReference(name).match]))
   button.onclick = open
   return button
 }
@@ -279,7 +280,7 @@ export function reviewStudy(tree, notify) {
   const dialog = document.createElement('dialog')
   dialog.id = 'studyReview'
   dialog.setAttribute('aria-labelledby', 'studyTitle')
-  dialog.innerHTML = `<div class="studyHeader"><div><small>Field references</small><h2 id="studyTitle"></h2></div>
+  dialog.innerHTML = `<div class="studyHeader"><div><small>현장 참고 자료</small><h2 id="studyTitle"></h2></div>
  <button aria-label="Close field references">${svg('X')}</button></div>
  <div class="studyBody"><div class="studyViewport"><div class="studyHost"></div>
  <span>Current</span><span hidden>Preset</span><button title="Reset camera" aria-label="Reset study camera">${svg('Maximize')}</button></div>

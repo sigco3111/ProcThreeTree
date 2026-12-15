@@ -1,9 +1,10 @@
+import { ko } from './ko-labels.js'
 import { svg } from './icons.js'
 export function section(parent, name, icon) {
   const box = document.createElement('details')
   box.dataset.section = name
   box.open = true
-  box.innerHTML = `<summary>${svg(icon)}${name}${svg('ChevronDown')}</summary>`
+  box.innerHTML = `<summary>${svg(icon)}${ko(name)}${svg('ChevronDown')}</summary>`
   parent.append(box)
   return box
 }
@@ -24,7 +25,7 @@ export function slider(
   const box = document.createElement('div')
   box.className = 'field'
   const [min, max] = bounds.map((bound) => bound * scale)
-  box.innerHTML = `<label class="row">${title}<div><input type="number" min="${min}" max="${max}" step="${step}"><em>${unit}</em></div></label><input aria-label="${title}" type="range" min="${min}" max="${max}" step="${step}">`
+  box.innerHTML = `<label class="row">${ko(title)}<div><input type="number" min="${min}" max="${max}" step="${step}"><em>${unit}</em></div></label><input aria-label="${ko(title)}" type="range" min="${min}" max="${max}" step="${step}">`
   const [num, range] = box.querySelectorAll('input')
   const show = () => {
     const value = (source[key] ?? fallback) * scale
@@ -50,10 +51,10 @@ export function slider(
 export function choice(parent, title, value, values, set) {
   const row = document.createElement('label')
   row.className = 'row field'
-  row.textContent = title
+  row.textContent = ko(title)
   const sel = document.createElement('select')
-  sel.setAttribute('aria-label', title)
-  for (const [v, name] of values) sel.add(new Option(name, v, false, v === value))
+  sel.setAttribute('aria-label', ko(title))
+  for (const [v, name] of values) sel.add(new Option(ko(name), v, false, v === value))
   sel.onchange = () => set(values[sel.selectedIndex][0])
   row.append(sel)
   parent.append(row)

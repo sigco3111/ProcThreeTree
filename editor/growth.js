@@ -30,7 +30,7 @@ export function growthPanel(root, target, { change, begin, commit, forest = fals
   panel.className = 'growth'
   const id = forest ? 'forestGrowth' : 'growth'
   panel.innerHTML = `<button class="growthToggle" role="switch" id="${id}" aria-checked="${!!target.growth}">
-    ${svg('Sprout')}Tree growth<span></span></button><div class="site"></div>`
+    ${svg('Sprout')}나무 성장<span></span></button><div class="site"></div>`
   root.append(panel)
   const toggle = panel.firstElementChild,
     site = panel.lastElementChild

@@ -1,3 +1,4 @@
+import { ko } from './ko-labels.js'
 import { shaderEditor } from './shader/editor.js'
 import { shaderPresets } from '../src/shader/presets.js'
 import { graphArchive } from './shader/files.js'
@@ -259,7 +260,7 @@ function stats() {
   if (count && tree.recipe.epiphytes)
     count.textContent = (tree.children[1].geometry.userData.epiphytes?.length ?? 0) + ' attached. '
   const entry = (icon, value, name) =>
-    `<span>${svg(icon)}<strong>${value.toLocaleString('en-US')}</strong> ${name}</span>`
+    `<span>${svg(icon)}<strong>${value.toLocaleString('en-US')}</strong> ${({ fronds: '잎', stems: '줄기', planes: '평면', surfaces: '표면', leaves: '잎' })[name] ?? name}</span>`
   const waiting = atlasView && !atlas && lod.system !== 'none'
   const direct = atlasView === 'impostor'
   const level = chain?.currentLevel ?? preview?.level ?? (direct ? lod.count : 0)
@@ -273,14 +274,14 @@ function stats() {
   $('follow')?.setAttribute('aria-pressed', String(atlasView === 'follow'))
   if (waiting) {
     const method = systemNames.find(([key]) => key === lod.system)[1]
-    $('stats').textContent = (captureError ? 'Capture failed · ' : 'Baking · ') + method
+    $('stats').textContent = (captureError ? '캡처 실패 · ' : '베이킹 중 · ') + method
   } else
     $('stats').innerHTML =
-      entry('Triangle', isAtlas ? 2 : shown.stats.triangles, 'tris') +
+      entry('Triangle', isAtlas ? 2 : shown.stats.triangles, '삼각형') +
       (isAtlas
-        ? entry('Layers2', atlas.views, 'views') + entry('HardDrive', mb(atlas.bytes), '')
+        ? entry('Layers2', atlas.views, '시점') + entry('HardDrive', mb(atlas.bytes), '')
         : recipe.asset === 'rock'
-          ? entry('Boxes', 1, 'draw call')
+          ? entry('Boxes', 1, '드로우 콜')
           : entry(
               'Leaf',
               shown.stats.leaves,
@@ -293,11 +294,11 @@ function stats() {
                   : recipe.asset === 'nature'
                     ? 'surfaces'
                     : 'leaves',
-            ) + entry('Boxes', shown.children.filter((c) => c.visible).length, 'draw calls'))
+            ) + entry('Boxes', shown.children.filter((c) => c.visible).length, '드로우 콜'))
 
   if (path.active)
     $('stats').innerHTML =
-      entry('Triangle', tree.stats.triangles, 'tris') +
+      entry('Triangle', tree.stats.triangles, '삼각형') +
       (recipe.asset === 'rock'
         ? entry('Boxes', 1, 'mesh')
         : entry(
@@ -314,11 +315,11 @@ function stats() {
                   : 'leaves',
           ))
 
-  $('status').textContent = isAtlas ? 'Impostor' : chain || preview ? 'LOD ' + level : 'Mesh'
+  $('status').textContent = isAtlas ? '임포스터' : chain || preview ? 'LOD ' + level : '메시'
   $('mesh').classList.toggle('active', !isAtlas && !path.active)
   $('trace').classList.toggle('active', path.active)
   $('samples').hidden = !path.active
-  if (path.active) $('status').textContent = 'Path trace'
+  if (path.active) $('status').textContent = '경로 추적'
   $('grid').disabled = $('spin').disabled = path.active
   $('bill').classList.toggle('active', isAtlas)
   $('wire').disabled = isAtlas || path.active
@@ -750,7 +751,7 @@ function resetView(span) {
   controls.update()
   rememberView('model')
   dirty = true
-  $('perspective').querySelector('span').textContent = 'Perspective'
+  $('perspective').querySelector('span').textContent = '원근 보기'
 }
 function relight() {
   const lighting = path.active ? traceLight : light
@@ -834,7 +835,7 @@ function rebuild(fit = false) {
       }
       if (tab === 'imp') inspector()
       const elapsed = Math.round(performance.now() - then)
-      $('timing').textContent = elapsed + ' ms build'
+      $('timing').textContent = elapsed + ' ms 생성'
       $('timing').title = 'Updated ' + (result.changed.join(', ') || 'from cache')
       if (!pending) {
         // Controls must be ready when generation finishes, even if the
@@ -1002,7 +1003,7 @@ function field(
 function tint(parent, title, key) {
   const label = document.createElement('label')
   label.className = 'row field'
-  label.textContent = title
+  label.textContent = ko(title)
   const color = document.createElement('input')
   color.type = 'color'
   color.value = recipe[key]
@@ -1541,7 +1542,7 @@ function renderInspector() {
     summaryValue(
       meshSettings,
       () =>
-        titleCase(lod.profile === 'full' ? recipe.detail : lod.profile) +
+        ko(titleCase(lod.profile === 'full' ? recipe.detail : lod.profile)) +
         ' · ' +
         recipe.resolution +
         ' px',
@@ -1579,7 +1580,7 @@ function renderInspector() {
     if (sketch) {
       const edit = document.createElement('button')
       edit.id = 'editDrawing'
-      edit.innerHTML = svg('PencilLine') + 'Edit drawing <span></span>'
+      edit.innerHTML = svg('PencilLine') + '그림 편집 <span></span>'
       const count = sketch.branches.length
       edit.querySelector('span').textContent =
         (sketch.trunk ? 'Trunk · ' : '') + count + (count === 1 ? ' branch' : ' branches')
@@ -1691,7 +1692,7 @@ function renderInspector() {
             recipe.rootSite.props.length +
             ' ' +
             (recipe.rootSite.props.length === 1 ? 'prop' : 'props')
-          : 'Flare ' + Number(recipe.flare.toFixed(2)),
+          : '밑동 벌어짐 ' + Number(recipe.flare.toFixed(2)),
       )
       field(roots, 'Root flare', 'flare')
       const standard = kind === 'tree' && supportsSurfaceRoots(recipe.species, recipe.habit)
@@ -1717,7 +1718,7 @@ function renderInspector() {
     if (!sketch?.trunk) {
       const branch = section(root, 'Branches', 'GitFork')
       branch.open = false
-      summaryValue(branch, () => recipe.branches + ' · ' + recipe.forks + ' forks')
+      summaryValue(branch, () => recipe.branches + ' · ' + recipe.forks + '개 분기')
       field(branch, 'Branches', 'branches', 1)
       field(branch, 'Forks per branch', 'forks', 1)
       field(branch, 'Crown start', 'start')
@@ -1729,7 +1730,7 @@ function renderInspector() {
     }
     const leaves = section(root, 'Foliage', 'Leaf')
     leaves.open = false
-    summaryValue(leaves, () => 'Density ' + Number(recipe.density.toFixed(2)))
+    summaryValue(leaves, () => '밀도 ' + Number(recipe.density.toFixed(2)))
     if (kind === 'tree')
       inspection(
         leaves,
@@ -1745,7 +1746,7 @@ function renderInspector() {
       const custom = document.createElement('button')
       custom.id = 'customLeaves'
       custom.setAttribute('aria-haspopup', 'dialog')
-      custom.innerHTML = svg('Leaf') + 'Custom leaves <span>Draw or import</span>'
+      custom.innerHTML = svg('Leaf') + '사용자 지정 잎 <span>그리기 또는 가져오기</span>'
       custom.onclick = openLeaves
       leaves.append(custom)
     }
@@ -2404,7 +2405,7 @@ controls.addEventListener('start', () => {
   if (scaleMenu.value === '0') scaleMenu.value = 'custom'
   if (woods.active) return
   fitOnResize = false
-  $('perspective').querySelector('span').textContent = 'Perspective'
+  $('perspective').querySelector('span').textContent = '원근 보기'
 })
 const selected = resolveSpecies(params.get('species'))
 const collectionKey = params.get('collection')

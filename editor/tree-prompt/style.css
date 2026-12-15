@@ -130,3 +130,8 @@
     margin-top: 7px;
   }
 }
+
+#treePromptHelp {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}

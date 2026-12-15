@@ -41,7 +41,7 @@ try {
     await click('describeTree')
     const field = page.locator('#treeDescription')
     await field.fill('Write me a song about an oak')
-    await page.getByText('Describe one tree in English. Try', { exact: false }).waitFor()
+    await page.getByText('나무 한 그루를 영어로 설명하세요.', { exact: false }).waitFor()
     assert.ok(await page.locator('#generateTree').isDisabled())
     await click('cancelTreePrompt')
     assert.deepEqual(await model(), original)

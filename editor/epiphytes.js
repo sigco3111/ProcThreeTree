@@ -25,7 +25,7 @@ export function epiphytePanel(root, target, { change, begin, commit, forest = fa
   const panel = document.createElement('section')
   panel.className = 'growth epiphytes'
   const id = forest ? 'forestEpiphytes' : 'epiphytes'
-  panel.innerHTML = `<button class="growthToggle" role="switch" id="${id}" aria-checked="${!!target.epiphytes}">${svg('Leaf')}Epiphytes<span></span></button><div class="site"></div>`
+  panel.innerHTML = `<button class="growthToggle" role="switch" id="${id}" aria-checked="${!!target.epiphytes}">${svg('Leaf')}착생식물<span></span></button><div class="site"></div>`
   root.append(panel)
   const toggle = panel.firstElementChild,
     site = panel.lastElementChild

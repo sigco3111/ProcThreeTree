@@ -1,3 +1,4 @@
+import { ko } from './ko-labels.js'
 import { natureKinds, newGroups } from '../src/nature/catalog.js'
 import { treeGroups } from '../src/plants/tree-records.js'
 import { palettes } from '../src/plants/field.js'
@@ -40,31 +41,31 @@ function addOptions() {
   function addCollections(id, entries) {
     const group = $(id)
     for (const [key, { label, names, plants }] of entries) {
-      group.append(new Option(label + ' · ' + (names ?? plants).length, key))
+      group.append(new Option(ko(label) + ' · ' + (names ?? plants).length, key))
     }
   }
   const alphabetical = (groups) =>
     Object.entries(groups).sort((a, b) => a[1].label.localeCompare(b[1].label))
   for (const [label, values] of Object.entries(assetTagGroups)) {
     const group = document.createElement('optgroup')
-    group.label = label
-    for (const value of values) group.append(new Option(titleCase(value), value))
+    group.label = ko(label)
+    for (const value of values) group.append(new Option(ko(titleCase(value)), value))
     $('addTag').append(group)
   }
-  for (const [key, label] of Object.entries(natureKinds)) $('plantKind').append(new Option(label, key))
+  for (const [key, label] of Object.entries(natureKinds)) $('plantKind').append(new Option(ko(label), key))
   for (const [key, [label, , count]] of Object.entries(treeGroups))
-    $('treeOptions').append(new Option(label + ' · ' + count, key))
+    $('treeOptions').append(new Option(ko(label) + ' · ' + count, key))
   addCollections('newOptions', Object.entries(newGroups))
   addCollections('natureOptions', alphabetical(natureCollections))
-  for (const [key, label] of palettes) $('fieldOptions').append(new Option(label, key))
-  for (const [key, label] of regions) $('regionOptions').append(new Option(label, key))
+  for (const [key, label] of palettes) $('fieldOptions').append(new Option(ko(label), key))
+  for (const [key, label] of regions) $('regionOptions').append(new Option(ko(label), key))
   addCollections('brazilBiomeOptions', Object.entries(brazilBiomes))
   addCollections('ecuadorOptions', Object.entries(ecuadorCollections))
   addCollections('madagascarOptions', Object.entries(madagascarCollections))
   addCollections('countryPaletteOptions', Object.entries(countryPalettes))
   for (const [key, { label, plants, native }] of alphabetical(countryCatalog)) {
-    $('countryOptions').append(new Option(label + ' · ' + plants.length, key))
-    $('nativeOptions').append(new Option(label + ' · ' + native.length, key + '-native'))
+    $('countryOptions').append(new Option(ko(label) + ' · ' + plants.length, key))
+    $('nativeOptions').append(new Option(ko(label) + ' · ' + native.length, key + '-native'))
   }
 }
 
@@ -113,8 +114,8 @@ export function setupFilters(params, refresh) {
     }
     const choices = assetVariants[kind] ?? [...new Set(Object.values(assetVariants).flat())]
     $('plantVariant').replaceChildren(
-      new Option('All variants', ''),
-      ...choices.map((v) => new Option(conditionLabels[v] ?? titleCase(v), v)),
+      new Option('모든 변형', ''),
+      ...choices.map((v) => new Option(ko(conditionLabels[v] ?? titleCase(v)), v)),
     )
     if (choices.includes(value)) $('plantVariant').value = value
   }
@@ -141,10 +142,10 @@ export function setupFilters(params, refresh) {
   }
   function tagChip(tag, removable = false) {
     const btn = document.createElement('button')
-    btn.textContent = titleCase(tag)
+    btn.textContent = ko(titleCase(tag))
     const selected = activeTags.has(tag)
     btn.setAttribute('aria-pressed', String(selected))
-    btn.title = (selected ? 'Remove tag ' : 'Filter by ') + btn.textContent
+    btn.title = (selected ? '태그 제거: ' : '태그로 필터링: ') + btn.textContent
     if (removable) btn.insertAdjacentHTML('beforeend', svg('X'))
     btn.onclick = () => {
       if (selected) activeTags.delete(tag)
@@ -184,8 +185,8 @@ export function setupFilters(params, refresh) {
     container.replaceChildren(...(expanded ? tags : first).map((t) => tagChip(t)))
     if (!extra) return
     const toggle = document.createElement('button')
-    toggle.textContent = expanded ? 'Less' : '+' + extra
-    toggle.title = expanded ? 'Show fewer tags' : 'Show all tags'
+    toggle.textContent = expanded ? '접기' : '+' + extra
+    toggle.title = expanded ? '태그 접기' : '태그 모두 보기'
     toggle.setAttribute('aria-expanded', String(expanded))
     toggle.onclick = () => {
       expanded = !expanded
@@ -202,7 +203,7 @@ export function setupFilters(params, refresh) {
       const chip = document.createElement('button')
       chip.className = 'filterSummary'
       chip.textContent = label
-      chip.title = 'Remove filter · ' + label
+      chip.title = '필터 제거 · ' + label
       chip.setAttribute('aria-label', chip.title)
       chip.insertAdjacentHTML('beforeend', svg('X'))
       chip.onclick = remove
@@ -218,10 +219,10 @@ export function setupFilters(params, refresh) {
         })
     }
     favouritesButton.setAttribute('aria-pressed', String(starred()))
-    if (starred()) summary('Favourites', () => favouritesButton.click())
+    if (starred()) summary('즐겨찾기', () => favouritesButton.click())
     if (bar.childElementCount || $('search').value) {
       const clear = document.createElement('button')
-      clear.textContent = 'Clear filters'
+      clear.textContent = '필터 지우기'
       clear.className = 'clearFilters'
       clear.onclick = () => setTags([])
       bar.append(clear)

@@ -1,3 +1,4 @@
+import { ko } from './ko-labels.js'
 import { svg } from './icons.js'
 import './inspector.css'
 
@@ -25,7 +26,7 @@ export function heading(root, title) {
   const row = document.createElement('div')
   row.className = 'inspectorHeading'
   const label = document.createElement('h3')
-  label.textContent = title
+  label.textContent = ko(title)
   row.append(label)
   root.append(row)
   return row
@@ -49,7 +50,7 @@ export function summaryValue(box, read) {
 function switchGroup(panel) {
   const toggle = panel.querySelector('.growthToggle')
   const fold = document.createElement('button')
-  const label = toggle.textContent.trim() + ' settings'
+  const label = toggle.textContent.trim() + ' 설정'
   fold.type = 'button'
   fold.className = 'foldSettings'
   fold.innerHTML = svg('ChevronDown')
@@ -60,7 +61,7 @@ function switchGroup(panel) {
   function set(open) {
     panel.classList.toggle('folded', !open)
     fold.setAttribute('aria-expanded', String(open))
-    fold.title = (open ? 'Hide ' : 'Show ') + label
+    fold.title = label + (open ? ' 숨기기' : ' 표시')
     fold.setAttribute('aria-label', fold.title)
   }
   return {
@@ -99,7 +100,7 @@ export function organize(root, scope) {
   const update = () => {
     const active = groups.filter((g) => g.active())
     const expand = active.every((g) => !g.open)
-    toggle.textContent = expand ? 'Expand all' : 'Collapse all'
+    toggle.textContent = expand ? '모두 펼치기' : '모두 접기'
     toggle.hidden = active.length === 0
     toggle.onclick = () => {
       for (const g of active) g.change(expand)
@@ -123,7 +124,7 @@ export function organize(root, scope) {
   if (bar && groups.length > 1) {
     toggle.className = 'toggleGroups'
     restore.className = 'restoreGroups'
-    restore.title = 'Restore default sections'
+    restore.title = '기본 패널 배치 복원'
     restore.setAttribute('aria-label', restore.title)
     restore.innerHTML = svg('RotateCcw')
     restore.onclick = () => {

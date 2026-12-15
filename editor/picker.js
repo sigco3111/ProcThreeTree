@@ -5,7 +5,7 @@ const fold = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().repl
 const titleFor = (s) =>
   s.getAttribute('aria-label') ||
   s.closest('label')?.firstChild?.textContent.trim() ||
-  'Choose an option'
+  '옵션 선택'
 
 // Changing a select's value from code does not dispatch a change event.
 export function syncPicker(s) {
@@ -24,8 +24,8 @@ export function setupPickers() {
   popup.id = 'choicePopup'
   popup.setAttribute('aria-labelledby', 'choiceTitle')
   popup.innerHTML = `<div class="choiceBar"><strong id="choiceTitle"></strong><small aria-live="polite"></small>
- <button aria-label="Close choices">${svg('X')}</button></div>
- <label class="choiceSearch">${svg('Search')}<input type="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search options" placeholder="Search options…" role="combobox" aria-controls="choiceList" aria-expanded="true" aria-autocomplete="list"></label>
+ <button aria-label="옵션 닫기">${svg('X')}</button></div>
+ <label class="choiceSearch">${svg('Search')}<input type="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="옵션 검색" placeholder="옵션 검색…" role="combobox" aria-controls="choiceList" aria-expanded="true" aria-autocomplete="list"></label>
  <div id="choiceList" role="listbox" aria-labelledby="choiceTitle"></div>`
   document.body.append(popup)
   const input = popup.querySelector('input'),
@@ -105,10 +105,10 @@ export function setupPickers() {
     }
     if (!rows.length) {
       const empty = document.createElement('p')
-      empty.textContent = 'No matching options'
+      empty.textContent = '일치하는 옵션이 없습니다'
       fragment.append(empty)
     }
-    count.textContent = rows.length + ' of ' + options.length
+    count.textContent = options.length + '개 중 ' + rows.length + '개'
     list.replaceChildren(fragment)
     list.scrollTop = 0
     position()

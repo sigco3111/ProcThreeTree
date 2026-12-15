@@ -29,7 +29,7 @@ export function deadStubsFromURL(params) {
 export function deadStubPanel(root, target, { change, begin, commit }) {
   const panel = document.createElement('section')
   panel.className = 'growth'
-  panel.innerHTML = `<button class="growthToggle" role="switch" id="deadStubs" aria-checked="${!!target.deadStubs}">${svg('GitFork')}Dead stubs<span></span></button><div class="site"></div>`
+  panel.innerHTML = `<button class="growthToggle" role="switch" id="deadStubs" aria-checked="${!!target.deadStubs}">${svg('GitFork')}고사 가지<span></span></button><div class="site"></div>`
   root.append(panel)
   const toggle = panel.firstElementChild,
     site = panel.lastElementChild

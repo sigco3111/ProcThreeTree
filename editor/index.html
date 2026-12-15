@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>TreeGen Studio · Procedural nature for Three.js</title>
+    <title>트리젠 스튜디오 · 절차적 3D 자연 모델 제작</title>
     <meta
       name="description"
-      content="Design procedural trees, plants and scenery in WebGL2. Bake depth impostors and export GLB models, PBR textures and editable Roblox models."
+      content="WebGL2에서 나무와 식물, 풍경을 만들고 GLB 모델, PBR 텍스처와 편집 가능한 Roblox 모델로 내보내세요."
     />
     <link rel="icon" href="../docs/treegen.svg?inline" />
   </head>
   <body>
     <header>
-      <a id="home" class="brand" href="./" aria-label="TreeGen Studio home" title="TreeGen Studio home">
+      <a id="home" class="brand" href="./" aria-label="TreeGen Studio 홈" title="TreeGen Studio 홈">
         <svg viewBox="0 0 36 38" fill="none" aria-hidden="true">
           <path fill="#0b644e" d="M17 1 2 25l15-7Z" />
           <path fill="#349776" d="M19 1v17l15 7Z" />
@@ -21,41 +21,41 @@
         >TreeGen<span>Studio</span>
       </a>
       <div class="history">
-        <button id="undo" title="Undo (Ctrl Z)">@Undo2</button
-        ><button id="redo" title="Redo (Ctrl Shift Z)">@Redo2</button>
+        <button id="undo" title="실행 취소 (Ctrl+Z)">@Undo2</button
+        ><button id="redo" title="다시 실행 (Ctrl+Shift+Z)">@Redo2</button>
       </div>
       <div class="workspace">
-        <button id="workspaceButton" aria-label="Workspace layout" aria-expanded="false" aria-controls="workspaceMenu" title="Workspace layout">@PanelsTopLeft <span>Workspace</span> @ChevronDown</button>
+        <button id="workspaceButton" aria-label="작업 공간 배치" aria-expanded="false" aria-controls="workspaceMenu" title="작업 공간 배치">@PanelsTopLeft <span>작업 공간</span> @ChevronDown</button>
         <div class="popover" id="workspaceMenu" hidden>
-          <button id="toggleLibrary">@PanelLeft Asset library @Check</button>
-          <button id="toggleInspector">@PanelRight Inspector @Check</button>
-          <button id="openSettings" aria-haspopup="dialog">@Settings Settings</button>
+          <button id="toggleLibrary">@PanelLeft 에셋 라이브러리 @Check</button>
+          <button id="toggleInspector">@PanelRight 속성 패널 @Check</button>
+          <button id="openSettings" aria-haspopup="dialog">@Settings 설정</button>
           <hr />
-          <button id="drawWorkspace">@PencilLine Draw branches</button>
-          <button id="shaderWorkspace" aria-haspopup="dialog">@GitFork Shader graph</button>
-          <button id="openTools" aria-haspopup="dialog">@Waypoints WebMCP tools</button>
-          <button id="grassTiles" aria-haspopup="dialog">@Leaf Grass tiles &amp; ground</button>
-          <button id="compareMeshes">@ArrowLeftRight Compare assets</button>
-          <button id="compareLayout">@TableProperties Compare statistics</button>
-          <button id="swapLayout">@ArrowLeftRight Swap sides</button>
-          <button id="focusLayout">@Maximize Focus viewport <em>H</em></button>
-          <button id="resetLayout">@RotateCcw Reset layout</button>
-          <a class="tutorialLink" href="https://samg-coder.github.io/ProcThreeTree/docs/" target="_blank" rel="noopener">Tutorials &amp; downloads <span aria-hidden="true">↗</span></a>
+          <button id="drawWorkspace">@PencilLine 가지 그리기</button>
+          <button id="shaderWorkspace" aria-haspopup="dialog">@GitFork 셰이더 그래프</button>
+          <button id="openTools" aria-haspopup="dialog">@Waypoints WebMCP 도구</button>
+          <button id="grassTiles" aria-haspopup="dialog">@Leaf 잔디 타일과 지면</button>
+          <button id="compareMeshes">@ArrowLeftRight 에셋 비교</button>
+          <button id="compareLayout">@TableProperties 통계 비교</button>
+          <button id="swapLayout">@ArrowLeftRight 좌우 바꾸기</button>
+          <button id="focusLayout">@Maximize 뷰포트 확대 <em>H</em></button>
+          <button id="resetLayout">@RotateCcw 배치 초기화</button>
+          <a class="tutorialLink" href="https://samg-coder.github.io/ProcThreeTree/docs/" target="_blank" rel="noopener">튜토리얼 및 다운로드 <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div class="segment" id="mode">
-        <button id="mesh" class="active">@Box Mesh</button><button id="forest">@Trees Forest</button
-        ><button id="trace">@Sun Path trace</button><button id="bill">@Layers2 Impostor</button>
+        <button id="mesh" class="active">@Box 메시</button><button id="forest">@Trees 숲</button
+        ><button id="trace">@Sun 경로 추적</button><button id="bill">@Layers2 임포스터</button>
       </div>
       <div class="actions">
-        <button id="theme" aria-label="Editor theme" aria-expanded="false" aria-controls="themePicker" popovertarget="themePicker">@Palette</button>
+        <button id="theme" aria-label="편집기 테마" aria-expanded="false" aria-controls="themePicker" popovertarget="themePicker">@Palette</button>
         <a
           id="github"
           href="https://github.com/SamG-Coder/ProcThreeTree"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Open ProcThreeTree on GitHub in a new tab"
-          title="View source on GitHub"
+          aria-label="새 탭에서 ProcThreeTree 저장소 열기"
+          title="GitHub에서 소스 보기"
         >
           <!-- GitHub mark from Simple Icons, CC0 -->
           <svg
@@ -69,197 +69,197 @@
             /></svg
           ><span>GitHub</span>
         </a>
-        <input id="file" type="file" hidden accept=".json" /><button id="open" title="Open recipe">
-          @FolderOpen <span>Open</span></button
-        ><button id="save" title="Save recipe">@Save <span>Save</span></button
-        ><button id="export" class="primary" aria-expanded="false" aria-controls="exportMenu">@Download Export @ChevronDown</button>
+        <input id="file" type="file" hidden accept=".json" /><button id="open" title="레시피 열기">
+          @FolderOpen <span>열기</span></button
+        ><button id="save" title="레시피 저장">@Save <span>저장</span></button
+        ><button id="export" class="primary" aria-expanded="false" aria-controls="exportMenu">@Download 내보내기 @ChevronDown</button>
       </div>
-      <div id="exportMenu" class="popover" role="group" aria-label="Export options" hidden>
+      <div id="exportMenu" class="popover" role="group" aria-label="내보내기 옵션" hidden>
         <div class="exportColumns">
           <div class="assetOnly">
-            <h3>3D models</h3>
-            <button id="glb">@Box 3D model · Binary <em>GLB</em></button>
-            <button id="gltf">@Box 3D model · JSON <em>glTF</em></button>
+            <h3>3D 모델</h3>
+            <button id="glb">@Box 3D 모델 · 바이너리 <em>GLB</em></button>
+            <button id="gltf">@Box 3D 모델 · JSON <em>glTF</em></button>
             <button id="fbx">@Box Autodesk FBX <em>.fbx</em></button>
-            <button id="objFile" title="Single OBJ file without textures">@Box Wavefront mesh <em>.obj</em></button>
-            <button id="obj" title="OBJ, MTL, textures and leaf mask">@Box Model + materials <em>OBJ ZIP</em></button>
-            <h3>Rigging &amp; LODs</h3>
-            <button id="rig" aria-haspopup="dialog">@Waypoints Skeletal mesh <em>GLB / glTF</em></button>
-            <button id="bundle">@Layers2 LOD bundle <em>ZIP</em></button>
+            <button id="objFile" title="텍스처 없는 단일 OBJ 파일">@Box Wavefront 메시 <em>.obj</em></button>
+            <button id="obj" title="OBJ, MTL, 텍스처, 잎 마스크">@Box 모델과 재질 <em>OBJ ZIP</em></button>
+            <h3>리깅 및 LOD</h3>
+            <button id="rig" aria-haspopup="dialog">@Waypoints 스켈레탈 메시 <em>GLB / glTF</em></button>
+            <button id="bundle">@Layers2 LOD 묶음 <em>ZIP</em></button>
           </div>
           <div>
             <div class="assetOnly">
-              <h3>Game engines</h3>
-              <button id="engine" title="Mesh LODs, materials, wind and collision for Unity, Unreal and Godot">@Boxes Engine plugins <em>.treegen</em></button>
-              <button id="nanite" title="Full mesh with wind and collision. Import in Unreal with the TreeGen plugin to build a Nanite Static Mesh.">@Layers2 Unreal Nanite <em>.treegen</em></button>
+              <h3>게임 엔진</h3>
+              <button id="engine" title="Unity, Unreal, Godot용 메시 LOD, 재질, 바람 및 충돌 데이터">@Boxes 엔진 플러그인 <em>.treegen</em></button>
+              <button id="nanite" title="바람 및 충돌을 포함한 전체 메시입니다. Unreal의 TreeGen 플러그인으로 가져와 Nanite 스태틱 메시를 만들 수 있습니다.">@Layers2 Unreal Nanite <em>.treegen</em></button>
               <button id="roblox" aria-haspopup="dialog">@Boxes Roblox Studio <em>GLB / RBXMX</em></button>
-              <button id="shaderWind">@Wind Shader wind <em>GLB + JS</em></button>
-              <h3>Textures &amp; images</h3>
-              <button id="maps">@Images PBR textures <em>ZIP</em></button>
-              <button id="atlas">@Layers2 Impostor atlas <em>ZIP</em></button>
-              <button id="sprites" aria-haspopup="dialog">@LayoutGrid Sprite &amp; sheet <em>PNG / ZIP</em></button>
+              <button id="shaderWind">@Wind 셰이더 바람 <em>GLB + JS</em></button>
+              <h3>텍스처 및 이미지</h3>
+              <button id="maps">@Images PBR 텍스처 <em>ZIP</em></button>
+              <button id="atlas">@Layers2 임포스터 아틀라스 <em>ZIP</em></button>
+              <button id="sprites" aria-haspopup="dialog">@LayoutGrid 스프라이트 및 시트 <em>PNG / ZIP</em></button>
             </div>
-            <button id="forestGLB">@Box Forest scene <em>GLB</em></button>
-            <button id="forestBuffers">@Boxes Forest meshlets <em>ZIP</em></button>
-            <button id="snap">@Camera Viewport <em>PNG</em></button>
+            <button id="forestGLB">@Box 숲 장면 <em>GLB</em></button>
+            <button id="forestBuffers">@Boxes 숲 메시렛 <em>ZIP</em></button>
+            <button id="snap">@Camera 뷰포트 <em>PNG</em></button>
           </div>
         </div>
         <details id="exportMisc" class="assetOnly">
-          <summary>@Boxes Misc @ChevronDown</summary>
+          <summary>@Boxes 기타 @ChevronDown</summary>
           <div class="exportColumns">
-            <button id="shaderGraph" title="Editable graph and GLSL source" disabled>@GitFork Shader graph <em>ZIP</em></button>
-            <button id="leafTransforms" title="Tree-local leaf transforms and IDs across mesh LODs">@Leaf Leaf transforms <em>JSON</em></button>
+            <button id="shaderGraph" title="편집 가능한 그래프 및 GLSL 소스" disabled>@GitFork 셰이더 그래프 <em>ZIP</em></button>
+            <button id="leafTransforms" title="메시 LOD별 나무 기준 좌표계의 잎 변환 및 ID">@Leaf 잎 변환 데이터 <em>JSON</em></button>
             <button id="ptt">@TreePalm BlenderCLI <em>.ptt</em></button>
-            <button id="usdz">@Box USD package <em>.usdz</em></button>
-            <button id="ply">@Box Vertex colours <em>.ply</em></button>
-            <button id="stl">@Box Triangle mesh <em>.stl</em></button>
+            <button id="usdz">@Box USD 패키지 <em>.usdz</em></button>
+            <button id="ply">@Box 정점 색상 <em>.ply</em></button>
+            <button id="stl">@Box 삼각형 메시 <em>.stl</em></button>
           </div>
         </details>
         <div class="exportLinks">
-          <button id="exportSettings" class="assetOnly" aria-haspopup="dialog">@Settings Foliage settings</button>
-          <a class="tutorialLink" href="https://samg-coder.github.io/ProcThreeTree/docs/#engines" target="_blank" rel="noopener">Engine plugins &amp; tutorials <span aria-hidden="true">↗</span></a>
+          <button id="exportSettings" class="assetOnly" aria-haspopup="dialog">@Settings 잎 설정</button>
+          <a class="tutorialLink" href="https://samg-coder.github.io/ProcThreeTree/docs/#engines" target="_blank" rel="noopener">엔진 플러그인 및 튜토리얼 <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </header>
     <div id="themePicker" popover="auto" role="group" aria-labelledby="themeTitle">
       <div class="themeHead">
-        <strong id="themeTitle">Editor theme</strong>
-        <button popovertarget="themePicker" popovertargetaction="hide" aria-label="Close themes">@X</button>
+        <strong id="themeTitle">편집기 테마</strong>
+        <button popovertarget="themePicker" popovertargetaction="hide" aria-label="테마 닫기">@X</button>
       </div>
-      <button data-choice="system">@Monitor Follow system <small id="systemTheme"></small>@Check</button>
+      <button data-choice="system">@Monitor 시스템 설정 따르기 <small id="systemTheme"></small>@Check</button>
       <div id="themeGrid"></div>
     </div>
     <dialog id="preferences" aria-labelledby="preferencesTitle">
       <form id="preferencesForm">
         <div class="preferencesHead">
-          <h2 id="preferencesTitle">@Settings Settings</h2>
-          <button id="cancelPreferences" type="button" aria-label="Close settings">@X</button>
+          <h2 id="preferencesTitle">@Settings 설정</h2>
+          <button id="cancelPreferences" type="button" aria-label="설정 닫기">@X</button>
         </div>
         <fieldset>
-          <legend>Default leaf opacity</legend>
-          <p>Used when you select or reset a tree. Saved recipes keep their own values.</p>
-          <label for="pineOpacity">Pines <output id="pineMode" for="pineOpacity"></output>
+          <legend>기본 잎 불투명도</legend>
+          <p>나무를 선택하거나 초기화할 때 적용됩니다. 저장된 레시피의 값은 바뀌지 않습니다.</p>
+          <label for="pineOpacity">소나무류 <output id="pineMode" for="pineOpacity"></output>
             <input id="pineOpacity" type="number" min="0" max="100" required inputmode="numeric" />%
           </label>
-          <label for="treeOpacity">Other trees <output id="treeMode" for="treeOpacity"></output>
+          <label for="treeOpacity">그 외 나무 <output id="treeMode" for="treeOpacity"></output>
             <input id="treeOpacity" type="number" min="0" max="100" required inputmode="numeric" />%
           </label>
         </fieldset>
         <fieldset>
-          <legend>Game engine exports</legend>
-          <label><input id="forceCutout" type="checkbox" />Always export leaves at 100% (MASK)</label>
-          <p>Applies to GLB, glTF and engine plugins. Leaves at 100% use alpha cutout for depth and shadows. Lower values use BLEND in glTF.</p>
+          <legend>게임 엔진용 내보내기</legend>
+          <label><input id="forceCutout" type="checkbox" />항상 잎을 불투명도 100%로 내보내기(MASK)</label>
+          <p>GLB, glTF, 엔진 플러그인에 적용됩니다. 100%에서는 깊이와 그림자에 알파 컷아웃을 사용합니다. 그보다 낮으면 glTF에서 BLEND를 사용합니다.</p>
         </fieldset>
-        <p id="preferencesStatus" role="status">Settings are saved in this browser.</p>
+        <p id="preferencesStatus" role="status">설정은 이 브라우저에 저장됩니다.</p>
         <div class="preferencesActions">
-          <button id="restorePreferences" type="button">@RotateCcw Restore defaults</button>
-          <button type="submit" class="primary">@Check Save settings</button>
+          <button id="restorePreferences" type="button">@RotateCcw 기본값 복원</button>
+          <button type="submit" class="primary">@Check 설정 저장</button>
         </div>
       </form>
     </dialog>
     <main>
       <aside id="library">
-        <h2 class="panelBar">@GripVertical Asset library <small id="count" aria-live="polite" aria-atomic="true">…</small></h2>
+        <h2 class="panelBar">@GripVertical 에셋 라이브러리 <small id="count" aria-live="polite" aria-atomic="true">…</small></h2>
         <div class="libraryBody">
-        <button id="describeTree" aria-haspopup="dialog" aria-controls="treePrompt">@Sparkles Describe a tree <small>Local AI</small></button>
+        <button id="describeTree" aria-haspopup="dialog" aria-controls="treePrompt">@Sparkles 문장으로 나무 만들기 <small>기기 내 AI</small></button>
         <div class="librarySearch">
         <div class="search">
           @Search<input
             type="search"
             id="search"
-            placeholder="Search names or tags…"
-            aria-label="Search assets"
+            placeholder="이름 또는 태그 검색…"
+            aria-label="에셋 검색"
             aria-controls="trees"
             autocomplete="off"
             spellcheck="false"
           />
         </div>
-          <button id="filterToggle" title="Show or hide filters" aria-label="Filters" aria-expanded="true" aria-controls="filters">@Funnel</button>
+          <button id="filterToggle" title="필터 표시 전환" aria-label="필터" aria-expanded="true" aria-controls="filters">@Funnel</button>
         </div>
         <div id="filters">
           <label class="picker"
-            ><span>Asset type</span>
-            <select id="plantKind" aria-label="Asset type">
-              <option value="">All assets</option>
-              <option value="tree">Trees</option>
-              <option value="shrub">Bushes &amp; shrubs</option>
-              <option value="grass">Grasses</option>
-              <option value="flower">Wildflowers</option>
-              <option value="fern">Ferns</option>
-              <option value="crop">Crops</option>
-              <option value="rock">Rocks</option></select
+            ><span>에셋 유형</span>
+            <select id="plantKind" aria-label="에셋 유형">
+              <option value="">모든 에셋</option>
+              <option value="tree">나무</option>
+              <option value="shrub">덤불과 관목</option>
+              <option value="grass">풀</option>
+              <option value="flower">야생화</option>
+              <option value="fern">양치식물</option>
+              <option value="crop">작물</option>
+              <option value="rock">바위</option></select
             >@ChevronDown
           </label>
           <label class="picker"
-            ><span>Variant</span>
-            <select id="plantVariant" aria-label="Filter by variant"></select
+            ><span>변형</span>
+            <select id="plantVariant" aria-label="변형별 필터"></select
             >@ChevronDown
           </label>
           <div id="groups">
             <label class="picker">
-              <select id="category" aria-label="Filter by category or collection">
-                <option value="">All categories</option>
+              <select id="category" aria-label="분류 또는 컬렉션별 필터">
+                <option value="">전체 분류</option>
                 <optgroup label="Field references">
-                  <option value="studyTaxa">Exact taxon</option>
-                  <option value="studyContext">Other references</option>
-                  <option value="studyGaps">No reference yet</option>
+                  <option value="studyTaxa">해당 분류군</option>
+                  <option value="studyContext">기타 참고 자료</option>
+                  <option value="studyGaps">참고 자료 없음</option>
                 </optgroup>
                 <optgroup label="Bushes and shrubs">
-                  <option value="bushes">New bushes · 40</option>
-                  <option value="aussieScrub">Australian scrub · 8</option>
-                  <option value="hedgeGarden">Garden and hedge · 8</option>
-                  <option value="woodlandBushes">Woodland margins · 8</option>
-                  <option value="dryScrub">Arid scrub · 8</option>
-                  <option value="trailing">Dwarf and trailing · 8</option>
+                  <option value="bushes">신규 관목 · 40</option>
+                  <option value="aussieScrub">호주 관목 지대 · 8</option>
+                  <option value="hedgeGarden">정원과 울타리 · 8</option>
+                  <option value="woodlandBushes">숲 가장자리 · 8</option>
+                  <option value="dryScrub">건조지 관목 · 8</option>
+                  <option value="trailing">왜성 및 포복 식물 · 8</option>
                 </optgroup>
                 <optgroup id="treeOptions" label="Tree collections">
-                  <option value="arboretum">All new trees · 295</option>
-                  <option value="specimens">Bark and leaf studies · 24</option>
+                  <option value="arboretum">신규 나무 전체 · 295</option>
+                  <option value="specimens">나무껍질과 잎 표본 · 24</option>
                 </optgroup>
                 <optgroup id="newOptions" label="New collections">
-                  <option value="expansion">Nature expansion · 72</option>
+                  <option value="expansion">자연 확장 팩 · 72</option>
                 </optgroup>
                 <optgroup id="natureOptions" label="Nature collections">
-                  <option value="nature">All nature collections · 140</option>
+                  <option value="nature">자연 컬렉션 전체 · 140</option>
                 </optgroup>
                 <optgroup label="Ferns">
-                  <option value="ferns">All ferns · 16</option>
-                  <option value="featherFerns">Feather fronds · 4</option>
-                  <option value="colourFerns">Fans &amp; colour · 4</option>
-                  <option value="dividedFerns">Divided fronds · 4</option>
-                  <option value="bladeFerns">Broad blades · 4</option>
+                  <option value="ferns">양치식물 전체 · 16</option>
+                  <option value="featherFerns">깃털형 잎 · 4</option>
+                  <option value="colourFerns">부채형 및 다채색 잎 · 4</option>
+                  <option value="dividedFerns">갈라진 잎 · 4</option>
+                  <option value="bladeFerns">넓은 잎 · 4</option>
                 </optgroup>
                 <optgroup label="Crops">
-                  <option value="crops">All crops · 32</option>
-                  <option value="grains">Grains · 8</option>
-                  <option value="pulses">Pulses &amp; oilseeds · 8</option>
-                  <option value="fruiting">Fruiting crops · 8</option>
-                  <option value="vegetables">Leaf &amp; root crops · 8</option>
+                  <option value="crops">작물 전체 · 32</option>
+                  <option value="grains">곡물 · 8</option>
+                  <option value="pulses">콩류 및 유지 작물 · 8</option>
+                  <option value="fruiting">열매 작물 · 8</option>
+                  <option value="vegetables">잎 및 뿌리 작물 · 8</option>
                 </optgroup>
                 <optgroup label="Geology">
-                  <option value="rocks">All rocks · 25</option>
-                  <option value="boulders">Boulders · 8</option>
-                  <option value="stones">Stones · 6</option>
-                  <option value="pebbles">Pebbles · 6</option>
+                  <option value="rocks">바위 전체 · 25</option>
+                  <option value="boulders">큰 바위 · 8</option>
+                  <option value="stones">돌 · 6</option>
+                  <option value="pebbles">자갈 · 6</option>
                 </optgroup>
                 <optgroup label="Collections">
-                  <option value="flora">Field collections · 100</option>
-                  <option value="regions">Regional species · 50</option>
-                  <option value="landscapes">Wild landscapes · 24</option>
-                  <option value="understorey">Understorey · 15</option>
-                  <option value="woodlands">Woodlands · 15</option>
-                  <option value="habitats">Habitats · 25</option>
-                  <option value="firstTrees">First 101 trees</option>
-                  <option value="originals">Original trees · 16</option>
-                  <option value="firstShrubs">Original shrubs · 12</option>
-                  <option value="firstGrasses">Original grasses · 8</option>
-                  <option value="firstFlowers">Original wildflowers · 10</option>
-                  <option value="century">Centenary collection</option>
-                  <option value="biomes">Biome collection</option>
-                  <option value="canopy">Canopy collection</option>
-                  <option value="forest">Forest collection</option>
-                  <option value="latest">World collection</option>
-                  <option value="global">Global collection</option>
+                  <option value="flora">야외 컬렉션 · 100</option>
+                  <option value="regions">지역별 종 · 50</option>
+                  <option value="landscapes">야생 풍경 · 24</option>
+                  <option value="understorey">숲 하층 식생 · 15</option>
+                  <option value="woodlands">숲 · 15</option>
+                  <option value="habitats">서식지 · 25</option>
+                  <option value="firstTrees">초기 나무 101종</option>
+                  <option value="originals">초기 나무 · 16</option>
+                  <option value="firstShrubs">초기 관목 · 12</option>
+                  <option value="firstGrasses">초기 풀 · 8</option>
+                  <option value="firstFlowers">초기 야생화 · 10</option>
+                  <option value="century">센테너리 컬렉션</option>
+                  <option value="biomes">생물군계 컬렉션</option>
+                  <option value="canopy">수관 컬렉션</option>
+                  <option value="forest">숲 컬렉션</option>
+                  <option value="latest">세계 컬렉션</option>
+                  <option value="global">글로벌 컬렉션</option>
                 </optgroup>
                 <optgroup label="Field collections" id="fieldOptions"></optgroup>
                 <optgroup label="Countries" id="countryOptions"></optgroup>
@@ -269,47 +269,47 @@
                 <optgroup label="Madagascar" id="madagascarOptions"></optgroup>
                 <optgroup label="Country additions" id="countryPaletteOptions"></optgroup>
                 <optgroup label="Regional palettes" id="regionOptions">
-                  <option value="colombia-forest">Colombian mountain forest · 3</option>
-                  <option value="colombia-paramo">Colombian páramo · 8</option>
-                  <option value="kutch">Kutch · 13</option>
-                  <option value="southern-chile">Southern Chile · 6</option>
+                  <option value="colombia-forest">콜롬비아 산악림 · 3</option>
+                  <option value="colombia-paramo">콜롬비아 파라모 · 8</option>
+                  <option value="kutch">쿠치 · 13</option>
+                  <option value="southern-chile">칠레 남부 · 6</option>
                 </optgroup>
                 <optgroup label="Landscape palettes">
-                  <option value="riverbank">Rocky riverbank</option>
-                  <option value="prairieMix">North American prairie</option>
-                  <option value="heathMix">European heathland</option>
-                  <option value="duneMix">Australian dunes</option>
-                  <option value="savannaMix">African savanna</option>
-                  <option value="montaneMix">Japanese highlands</option>
-                  <option value="floodplainMix">South American floodplain</option>
+                  <option value="riverbank">바위가 많은 강변</option>
+                  <option value="prairieMix">북아메리카 대초원</option>
+                  <option value="heathMix">유럽 황야</option>
+                  <option value="duneMix">호주 사구</option>
+                  <option value="savannaMix">아프리카 사바나</option>
+                  <option value="montaneMix">일본 고원</option>
+                  <option value="floodplainMix">남아메리카 범람원</option>
                 </optgroup>
                 <optgroup label="Tree categories">
-                  <option>Broadleaf</option>
-                  <option>Conifer</option>
-                  <option>Flowering</option>
-                  <option>Fern</option>
-                  <option>Palm</option>
+                  <option value="Broadleaf">활엽수</option>
+                  <option value="Conifer">침엽수</option>
+                  <option value="Flowering">꽃식물</option>
+                  <option value="Fern">양치식물</option>
+                  <option value="Palm">야자나무</option>
                 </optgroup></select
               >@ChevronDown
             </label>
-            <button id="favourites" title="Show favourites" aria-label="Show favourites">@Star</button>
+            <button id="favourites" title="즐겨찾기 표시" aria-label="즐겨찾기 표시">@Star</button>
           </div>
           <label class="picker"
-            ><select id="addTag" aria-label="Add an asset tag">
-              <option value="">Add tag…</option></select
+            ><select id="addTag" aria-label="에셋 태그 추가">
+              <option value="">태그 추가…</option></select
             >@ChevronDown</label
           >
           <label class="picker"
-            ><select id="sortSpecies" aria-label="Sort assets">
-              <option value="default">Library order</option></select
+            ><select id="sortSpecies" aria-label="에셋 정렬">
+              <option value="default">라이브러리 정렬</option></select
             >@ChevronDown</label
           >
         </div>
-        <div id="activeTags" class="tagList" aria-label="Active filters"></div>
-        <div id="libraryViews" role="group" aria-label="Library view">
-          <button id="gridView" data-view="grid">@LayoutGrid Grid</button>
-          <button id="listView" data-view="list">@List List</button>
-          <button id="detailView" data-view="details">@TableProperties Details</button>
+        <div id="activeTags" class="tagList" aria-label="적용된 필터"></div>
+        <div id="libraryViews" role="group" aria-label="라이브러리 보기 방식">
+          <button id="gridView" data-view="grid">@LayoutGrid 격자</button>
+          <button id="listView" data-view="list">@List 목록</button>
+          <button id="detailView" data-view="details">@TableProperties 세부 정보</button>
         </div>
         <div id="detailHead" hidden></div>
         <div id="trees"></div>
@@ -317,25 +317,25 @@
       </aside>
       <section id="stage">
         <div id="viewport"><div id="effectSky" hidden></div></div>
-        <div id="effectDivider" role="slider" aria-label="Original on the left, effects on the right" aria-valuemin="5" aria-valuemax="95" tabindex="0" hidden>
+        <div id="effectDivider" role="slider" aria-label="왼쪽은 원본, 오른쪽은 효과 적용" aria-valuemin="5" aria-valuemax="95" tabindex="0" hidden>
           <span>@MoveHorizontal</span>
         </div>
         <div id="comparison" hidden>
-          <div class="caption" id="pinLabel">A · Pinned<strong></strong><small></small></div>
-          <div class="caption" id="liveLabel">B · Editing<strong></strong><small></small><div id="pickAsset">Select a second asset or edit B</div></div>
-          <div class="pairButtons" role="group" aria-label="Comparison controls">
-            <button id="fitPair" aria-pressed="true">Fit each</button>
-            <button id="trueScale" aria-pressed="false">True scale</button>
-            <button id="repin" title="Replace the pinned asset with the current selection">@Pin Pin B</button>
-            <button id="closeCompare" aria-label="Close comparison" title="Close comparison">@X</button>
+          <div class="caption" id="pinLabel">A · 고정<strong></strong><small></small></div>
+          <div class="caption" id="liveLabel">B · 편집 중<strong></strong><small></small><div id="pickAsset">두 번째 에셋을 선택하거나 B를 편집하세요</div></div>
+          <div class="pairButtons" role="group" aria-label="비교 조작">
+            <button id="fitPair" aria-pressed="true">각각 맞추기</button>
+            <button id="trueScale" aria-pressed="false">실제 크기</button>
+            <button id="repin" title="고정 에셋을 현재 선택 항목으로 바꾸기">@Pin B 고정</button>
+            <button id="closeCompare" aria-label="비교 닫기" title="비교 닫기">@X</button>
           </div>
         </div>
         <div class="top">
-          <button class="mobile" id="showTrees" title="Asset library">@Trees</button
-          ><button id="perspective" aria-label="Camera perspective">@Box <span>Perspective</span> @ChevronDown</button>
-          <select id="viewScale" aria-label="Viewport scale" title="World span across the shorter side at the orbit target">
-            <option value="custom" disabled>Custom</option>
-            <option value="0" selected>Fit</option>
+          <button class="mobile" id="showTrees" title="에셋 라이브러리">@Trees</button
+          ><button id="perspective" aria-label="카메라 원근 보기">@Box <span>원근 보기</span> @ChevronDown</button>
+          <select id="viewScale" aria-label="뷰포트 배율" title="회전 중심에서 뷰포트의 짧은 변에 보이는 월드 범위">
+            <option value="custom" disabled>사용자 지정</option>
+            <option value="0" selected>맞춤</option>
             <option value="0.15">15 cm</option>
             <option value="0.75">75 cm</option>
             <option value="2">2 m</option>
@@ -344,15 +344,15 @@
             <option value="25">25 m</option>
             <option value="60">60 m</option>
           </select>
-          <button id="compare" title="Compare assets side by side" aria-label="Compare assets" aria-pressed="false">@ArrowLeftRight <span>Compare</span></button>
+          <button id="compare" title="에셋 나란히 비교" aria-label="에셋 비교" aria-pressed="false">@ArrowLeftRight <span>비교</span></button>
           <div id="effectDock" hidden>
-            <button id="effects" aria-expanded="false" aria-controls="effectMenu" aria-label="Model effects" title="Model effects · preview and sprite export">@Sparkles <span>Effects</span><b hidden></b> @ChevronDown</button>
-            <button id="effectPeek" aria-label="Show original" title="Show original" hidden>@Eye</button>
+            <button id="effects" aria-expanded="false" aria-controls="effectMenu" aria-label="모델 효과" title="모델 효과 · 미리보기 및 스프라이트 내보내기">@Sparkles <span>효과</span><b hidden></b> @ChevronDown</button>
+            <button id="effectPeek" aria-label="원본 표시" title="원본 표시" hidden>@Eye</button>
           </div>
-          <div id="forestCamera" role="group" aria-label="Forest camera">
-            <button id="flyMode" aria-pressed="false" title="Free flight">Fly</button>
-            <button id="orbitMode" aria-pressed="true" title="Rotate around a target">Orbit</button>
-            <select id="flySpeed" aria-label="Flight speed">
+          <div id="forestCamera" role="group" aria-label="숲 카메라">
+            <button id="flyMode" aria-pressed="false" title="자유 비행">비행</button>
+            <button id="orbitMode" aria-pressed="true" title="대상을 중심으로 회전">회전</button>
+            <select id="flySpeed" aria-label="비행 속도">
               <option value="0.1">0.1 m/s</option>
               <option value="0.5">0.5 m/s</option>
               <option value="3">3 m/s</option>
@@ -361,127 +361,127 @@
               <option value="100">100 m/s</option>
             </select>
           </div>
-          <button class="mobile" id="showControls" title="Inspector">@SlidersHorizontal</button>
+          <button class="mobile" id="showControls" title="속성 패널">@SlidersHorizontal</button>
         </div>
-        <section id="effectMenu" class="popover" aria-label="Model effects" hidden>
+        <section id="effectMenu" class="popover" aria-label="모델 효과" hidden>
           <div class="effectRow">
-            <strong>Model effects</strong>
-            <button id="effectClear" title="Clear all effects">@RotateCcw Clear</button>
+            <strong>모델 효과</strong>
+            <button id="effectClear" title="모든 효과 지우기">@RotateCcw 지우기</button>
           </div>
-          <p>Use Export → Sprite &amp; sheet to bake these effects.</p>
+          <p>내보내기 → 스프라이트 및 시트에서 이 효과를 이미지에 구울 수 있습니다.</p>
           <div id="effectGroups"></div>
           <div class="effectRow effectActions">
-            <button id="effectMotion">@Pause Pause</button>
-            <button id="effectSplit">@Columns2 Split view</button>
+            <button id="effectMotion">@Pause 일시 정지</button>
+            <button id="effectSplit">@Columns2 분할 보기</button>
           </div>
         </section>
         <div id="viewMenu" class="popover" hidden></div>
         <div id="gizmo"></div>
-        <button id="samples" hidden title="Pause or resume path tracing"></button>
+        <button id="samples" hidden title="경로 추적 일시 정지 또는 다시 시작"></button>
         <div id="lightPanel" class="popover" hidden>
-          <h3>Studio lighting</h3>
+          <h3>스튜디오 조명</h3>
           <div id="environment">
-            <button class="active" data-env="day">Daylight</button><button data-env="warm">Sunset</button
-            ><button data-env="dark">Dark</button>
+            <button class="active" data-env="day">낮</button><button data-env="warm">일몰</button
+            ><button data-env="dark">어둡게</button>
           </div>
         </div>
-        <div id="flyHelp">Drag to look · WASD to move · Q / E down / up · Shift to boost</div>
-        <div id="flyStick" aria-label="Move camera"><span></span></div>
+        <div id="flyHelp">시점: 드래그 · 이동: WASD · 하강/상승: Q/E · 가속: Shift</div>
+        <div id="flyStick" aria-label="카메라 이동"><span></span></div>
         <div id="tools">
-          <button id="frame" title="Frame asset (F)">@Scan</button><i></i>
-          <button id="grid" class="lit" title="Ground grid">@Grid3x3</button>
-          <button id="scaleFigure" title="Human scale (1.80 m)">@PersonStanding</button>
-          <button id="wire" title="Wireframe">@Combine</button>
-          <button id="light" title="Lighting">@Sun</button>
-          <button id="wind" title="Wind preview">@Wind</button><i></i>
-          <button id="drawBranches" title="Draw branches (B)" aria-label="Draw branches" aria-pressed="false">@PencilLine <span>Draw</span></button>
-          <button id="rootSite" title="Root site · place props and edit slopes" aria-label="Root site" aria-pressed="false">@Sprout <span>Roots</span></button>
-          <button id="styleGraph" title="Shader graph" aria-label="Shader graph" aria-haspopup="dialog">@GitFork <span>Shader graph</span></button>
-          <button id="spin" title="Turntable">@Rotate3d</button>
-          <button id="full" title="Toggle sidebars (H)">@Maximize</button>
+          <button id="frame" title="에셋을 화면에 맞추기 (F)">@Scan</button><i></i>
+          <button id="grid" class="lit" title="지면 격자">@Grid3x3</button>
+          <button id="scaleFigure" title="사람 크기 기준 (1.80m)">@PersonStanding</button>
+          <button id="wire" title="와이어프레임">@Combine</button>
+          <button id="light" title="조명">@Sun</button>
+          <button id="wind" title="바람 미리보기">@Wind</button><i></i>
+          <button id="drawBranches" title="가지 그리기 (B)" aria-label="가지 그리기" aria-pressed="false">@PencilLine <span>그리기</span></button>
+          <button id="rootSite" title="뿌리 환경 · 소품 배치 및 경사 편집" aria-label="뿌리 환경" aria-pressed="false">@Sprout <span>뿌리</span></button>
+          <button id="styleGraph" title="셰이더 그래프" aria-label="셰이더 그래프" aria-haspopup="dialog">@GitFork <span>셰이더 그래프</span></button>
+          <button id="spin" title="자동 회전">@Rotate3d</button>
+          <button id="full" title="사이드바 표시 전환 (H)">@Maximize</button>
         </div>
         <div id="pencilHud" hidden>
-          <button id="pencilGround" title="Draw a tree from the ground">@Sprout <span>Start from ground</span></button>
+          <button id="pencilGround" title="지면에서 나무 그리기">@Sprout <span>지면에서 시작</span></button>
           <div id="pencilHint" role="status"></div>
         </div>
-        <div id="pencilBar" role="group" aria-label="Branch tools" hidden>
-          <button id="pencilDraw" title="Grow a branch (B)" aria-label="Draw mode">@PencilLine <span>Draw</span></button>
-          <button id="pencilShape" title="Reshape drawn strokes (V)" aria-label="Shape mode">@Spline <span>Shape</span></button>
+        <div id="pencilBar" role="group" aria-label="가지 도구" hidden>
+          <button id="pencilDraw" title="가지 키우기 (B)" aria-label="그리기 모드">@PencilLine <span>그리기</span></button>
+          <button id="pencilShape" title="그린 획의 모양 바꾸기 (V)" aria-label="형태 편집 모드">@Spline <span>형태</span></button>
           <i></i>
-          <button id="pencilWood" title="Show wood only (X)" aria-label="Show wood only">@EyeOff</button>
-          <button id="pencilFrame" title="Frame tree (F)" aria-label="Frame tree">@Scan</button>
-          <button id="pencilUndo" title="Undo" aria-label="Undo branch edit">@Undo2</button>
-          <button id="pencilRedo" title="Redo" aria-label="Redo branch edit">@Redo2</button>
+          <button id="pencilWood" title="목질부만 보기 (X)" aria-label="목질부만 보기">@EyeOff</button>
+          <button id="pencilFrame" title="나무를 화면에 맞추기 (F)" aria-label="나무를 화면에 맞추기">@Scan</button>
+          <button id="pencilUndo" title="실행 취소" aria-label="가지 편집 실행 취소">@Undo2</button>
+          <button id="pencilRedo" title="다시 실행" aria-label="가지 편집 다시 실행">@Redo2</button>
           <i></i>
-          <button id="pencilDone" class="primary" title="Finish drawing (Esc)">@Check Done</button>
+          <button id="pencilDone" class="primary" title="그리기 종료 (Esc)">@Check 완료</button>
         </div>
         <div id="toast" role="status" hidden></div>
-        <div id="busy" hidden>Generating</div>
+        <div id="busy" hidden>생성 중</div>
       </section>
       <aside id="inspector">
-        <h2 class="panelBar">@GripVertical Inspector</h2>
-        <section id="branchEditor" aria-label="Draw branches" hidden>
+        <h2 class="panelBar">@GripVertical 속성 패널</h2>
+        <section id="branchEditor" aria-label="가지 그리기" hidden>
           <div class="pencilSection">
-            <h1>Draw branches</h1>
+            <h1>가지 그리기</h1>
             <div id="pencilSpecies"></div>
-            <button id="pencilNew">@Sprout Start from ground</button>
+            <button id="pencilNew">@Sprout 지면에서 시작</button>
             <p id="pencilGuide"></p>
           </div>
           <div class="pencilSection" id="pencilBrush">
-            <div class="pencilHeading"><strong>Next stroke</strong><span id="pencilUnits"></span></div>
-            <div id="pencilPresets" role="group" aria-label="Branch brush">
-              <button data-brush="leafy">@TreeDeciduous Leafy</button>
-              <button data-brush="twig">@GitBranch Twig</button>
-              <button data-brush="bare">@Spline Bare</button>
+            <div class="pencilHeading"><strong>다음 획</strong><span id="pencilUnits"></span></div>
+            <div id="pencilPresets" role="group" aria-label="가지 브러시">
+              <button data-brush="leafy">@TreeDeciduous 잎이 많은 가지</button>
+              <button data-brush="twig">@GitBranch 잔가지</button>
+              <button data-brush="bare">@Spline 잎 없는 가지</button>
             </div>
           </div>
           <div id="pencilDetail" class="pencilSection">
             <div class="pencilHeading">
-              <strong id="pencilSelected">Brush settings</strong>
-              <button id="pencilDeselect">@Plus New stroke</button>
+              <strong id="pencilSelected">브러시 설정</strong>
+              <button id="pencilDeselect">@Plus 새 획</button>
             </div>
             <div id="pencilFields"></div>
-            <button id="pencilCrown">@TreeDeciduous Grow crown</button>
+            <button id="pencilCrown">@TreeDeciduous 수관 성장</button>
             <div id="pencilActions">
-              <button id="pencilWhorl" title="Add two rotated copies of the entire fork around its parent">@Rotate3d Fan out</button>
-              <button id="pencilVary" title="Regrow the side shoots">@Shuffle Vary</button>
-              <button id="pencilCut" title="Cut this branch and its children (Delete)" aria-label="Cut branch">@Trash2</button>
+              <button id="pencilWhorl" title="부모 가지를 중심으로 분기 전체를 회전한 복제본 두 개 추가">@Rotate3d 부채꼴로 펼치기</button>
+              <button id="pencilVary" title="곁가지 다시 키우기">@Shuffle 변형</button>
+              <button id="pencilCut" title="이 가지와 하위 가지 자르기 (Delete)" aria-label="가지 자르기">@Trash2</button>
             </div>
           </div>
           <div class="pencilSection" id="pencilTree">
-            <div class="pencilHeading"><strong>Drawn branches</strong><span id="pencilCount"></span></div>
+            <div class="pencilHeading"><strong>그린 가지</strong><span id="pencilCount"></span></div>
             <div id="pencilList"></div>
           </div>
         </section>
         <div id="forestPanel">
           <div class="forestIntro">
-            <h1>Forest generator</h1>
+            <h1>숲 생성기</h1>
             <p id="forestInfo" aria-live="polite"></p>
             <div class="forestViews">
-              <button data-forest-view="canopy">Canopy</button>
-              <button data-forest-view="trail">Trail</button>
-              <button data-forest-view="overview">Overview</button>
+              <button data-forest-view="canopy">수관</button>
+              <button data-forest-view="trail">숲길</button>
+              <button data-forest-view="overview">개요</button>
             </div>
           </div>
           <div class="forestSetup">
-            <label for="forestSeed">Forest seed</label>
+            <label for="forestSeed">숲 시드</label>
             <div class="forestSeed">
               <input id="forestSeed" type="number" step="1" min="0" max="999999" />
-              <button id="related" title="Keep the layout and vary individual assets">Similar</button>
-              <button id="newLayout" class="primary" title="Start a new seed family">
-                @Shuffle New layout
+              <button id="related" title="배치는 유지하고 개별 에셋 변형">비슷하게</button>
+              <button id="newLayout" class="primary" title="새 시드 계열 시작">
+                @Shuffle 새 배치
               </button>
             </div>
           </div>
           <div id="forestFields"></div>
           <div class="speciesMix">
-            <h3>Species mix</h3>
-            <p>Filter the library by tag or start with a habitat.</p>
+            <h3>수종 구성</h3>
+            <p>태그로 라이브러리를 필터링하거나 서식지를 선택하세요.</p>
             <div class="tagList">
-              <button data-biome="boreal">Boreal</button>
-              <button data-biome="temperate">Temperate</button>
-              <button data-biome="tropical">Tropical</button>
-              <button data-biome="">All</button>
+              <button data-biome="boreal">아한대</button>
+              <button data-biome="temperate">온대</button>
+              <button data-biome="tropical">열대</button>
+              <button data-biome="">전체</button>
             </div>
             <div id="mix"></div>
           </div>
@@ -491,12 +491,12 @@
             <h1 id="name">English Oak</h1>
             <div id="latin">Quercus robur</div>
           </div>
-          <button id="star" title="Favourite this asset">@Star</button>
+          <button id="star" title="이 에셋을 즐겨찾기에 추가">@Star</button>
         </div>
-        <div class="tagList" id="specimenTags" aria-label="Species tags"></div>
+        <div class="tagList" id="specimenTags" aria-label="수종 태그"></div>
         <nav>
-          <button id="shapeTab">@SlidersHorizontal Shape</button
-          ><button id="matTab">@SwatchBook Material</button><button id="sceneTab">@Sun Scene</button
+          <button id="shapeTab">@SlidersHorizontal 형태</button
+          ><button id="matTab">@SwatchBook 재질</button><button id="sceneTab">@Sun 장면</button
           ><button id="impTab">@Layers2 LODs</button>
         </nav>
         <div id="scroll">
@@ -504,101 +504,101 @@
             <div class="seed">
               @Hash<input
                 id="seed"
-                aria-label="Random seed"
+                aria-label="무작위 시드"
                 type="number"
                 min="0"
                 max="999999"
                 step="1"
               />
             </div>
-            <button id="shuffle" title="Randomise seed">@Shuffle Randomise</button>
+            <button id="shuffle" title="시드 무작위 변경">@Shuffle 무작위 생성</button>
           </div>
           <div id="panel"></div>
         </div>
         <div id="resetbar">
-          <button id="reset" title="Reset to preset">@RotateCcw Reset to preset</button>
+          <button id="reset" title="프리셋으로 초기화">@RotateCcw 프리셋으로 초기화</button>
         </div>
       </aside>
     </main>
     <footer>
-      <b></b><strong id="status">Preparing</strong><i></i>
+      <b></b><strong id="status">준비 중</strong><i></i>
       <div id="stats"></div>
       <span id="timing"></span><i></i><span id="release">vTREEGEN_VERSION_TOKEN · r187</span>
-      <button id="projectMenu" aria-label="Projects and recovery" title="Recent projects and sharing">@Clock3 <span>Projects</span></button>
+      <button id="projectMenu" aria-label="프로젝트 및 복구" title="최근 프로젝트 및 공유">@Clock3 <span>프로젝트</span></button>
     </footer>
     <dialog id="treePrompt" aria-labelledby="treePromptTitle">
       <div>
-        <h2 id="treePromptTitle">@Sparkles Describe a tree</h2>
-        <button id="closeTreePrompt" aria-label="Close tree description">@X</button>
+        <h2 id="treePromptTitle">@Sparkles 문장으로 나무 만들기</h2>
+        <button id="closeTreePrompt" aria-label="나무 설명 닫기">@X</button>
       </div>
-      <p id="treePromptHelp">Describe one tree in English. Mix the shape, bark and leaves of different trees. The model runs in this browser.</p>
+      <p id="treePromptHelp">원하는 나무 한 그루를 영어로 설명하세요. 여러 수종의 형태, 나무껍질, 잎을 섞을 수 있습니다. AI 모델은 이 브라우저에서 실행됩니다.</p>
       <form id="treePromptForm">
-        <textarea id="treeDescription" aria-label="Tree description" aria-describedby="treePromptHelp" rows="3" maxlength="300" placeholder="A 12 m oak with silver birch bark and Japanese maple leaves" autofocus required></textarea>
+        <textarea id="treeDescription" aria-label="나무 설명(영어)" aria-describedby="treePromptHelp" rows="3" maxlength="300" placeholder="A 12 m oak with silver birch bark and Japanese maple leaves" autofocus required></textarea>
         <div id="treeExamples">
-          <button type="button" data-example="A 12 m English Oak with Silver Birch bark and Japanese Maple leaves, seed 42">Maple hybrid</button>
-          <button type="button" data-example="An ancient oak with twisted branches, a wide crown and exposed roots">Ancient oak</button>
-          <button type="button" data-example="A tall Scots Pine with snow on the branches, a narrow crown and cones">Snowy pine</button>
+          <button type="button" data-example="A 12 m English Oak with Silver Birch bark and Japanese Maple leaves, seed 42">단풍나무 혼합</button>
+          <button type="button" data-example="An ancient oak with twisted branches, a wide crown and exposed roots">오래된 참나무</button>
+          <button type="button" data-example="A tall Scots Pine with snow on the branches, a narrow crown and cones">눈 덮인 소나무</button>
         </div>
         <div id="treeInterpretation" role="status" aria-atomic="true"></div>
         <div class="promptActions">
-          <button type="button" id="cancelTreePrompt">Cancel</button>
-          <button class="primary" id="generateTree" disabled>@TreeDeciduous Generate tree</button>
+          <button type="button" id="cancelTreePrompt">취소</button>
+          <button class="primary" id="generateTree" disabled>@TreeDeciduous 나무 생성</button>
         </div>
       </form>
     </dialog>
     <dialog id="projects" aria-labelledby="projectsHeading">
-      <div><h2 id="projectsHeading">Projects</h2><button id="closeProjects" aria-label="Close projects">@X</button></div>
+      <div><h2 id="projectsHeading">프로젝트</h2><button id="closeProjects" aria-label="프로젝트 닫기">@X</button></div>
       <p id="projectTitle"></p>
       <div class="projectActions">
-        <button id="openProject">@FolderOpen Open</button><button id="saveProject">@Save Save JSON</button>
-        <button id="shareProject">Copy link</button>
+        <button id="openProject">@FolderOpen 열기</button><button id="saveProject">@Save JSON 저장</button>
+        <button id="shareProject">링크 복사</button>
       </div>
-      <input id="projectLink" readonly hidden aria-label="Shareable project link" />
-      <h3>Recent designs</h3>
+      <input id="projectLink" readonly hidden aria-label="공유용 프로젝트 링크" />
+      <h3>최근 디자인</h3>
       <p id="localNote"></p>
       <div id="recents"></div>
-      <div id="studioExtras"><button id="projectGrass">@Leaf Grass tiles</button><button id="projectTools">@Waypoints WebMCP</button></div>
-      <div class="help"><a href="https://samg-coder.github.io/ProcThreeTree/docs/" target="_blank" rel="noopener">Tutorials &amp; downloads</a>TreeGen Studio vTREEGEN_VERSION_TOKEN</div>
+      <div id="studioExtras"><button id="projectGrass">@Leaf 잔디 타일</button><button id="projectTools">@Waypoints WebMCP</button></div>
+      <div class="help"><a href="https://samg-coder.github.io/ProcThreeTree/docs/" target="_blank" rel="noopener">튜토리얼 및 다운로드</a>TreeGen Studio vTREEGEN_VERSION_TOKEN</div>
     </dialog>
     <dialog id="browserTools" aria-labelledby="toolTitle">
-      <div class="row"><h2 id="toolTitle">@Waypoints WebMCP tools</h2><button id="closeTools" aria-label="Close WebMCP tools">@X</button></div>
-      <label class="toolStatus"><input type="checkbox" id="webmcp" disabled />Enable WebMCP <small id="webmcpStatus" role="status"></small></label>
-      <p>Compatible browser agents can work in this tab. Ask one to find a coastal bush, grow it with seed 42 and preview wind. You choose when to download an export.</p>
+      <div class="row"><h2 id="toolTitle">@Waypoints WebMCP 도구</h2><button id="closeTools" aria-label="WebMCP 도구 닫기">@X</button></div>
+      <label class="toolStatus"><input type="checkbox" id="webmcp" disabled />WebMCP 사용 <small id="webmcpStatus" role="status"></small></label>
+      <p>호환되는 브라우저 에이전트가 이 탭에서 작업할 수 있습니다. 예를 들어 해안 관목을 찾아 시드 42로 만들고 바람을 미리 보라고 요청해 보세요. 다운로드는 직접 선택합니다.</p>
       <p id="localTools"></p>
-      <input type="search" id="toolFilter" aria-label="Find a tool" placeholder="Find a tool or parameter…" />
+      <input type="search" id="toolFilter" aria-label="도구 찾기" placeholder="도구 또는 매개변수 찾기…" />
       <div id="toolList"></div>
-      <a href="https://github.com/SamG-Coder/ProcThreeTree/blob/main/docs/webmcp.md" target="_blank" rel="noopener">Integration guide</a>
+      <a href="https://github.com/SamG-Coder/ProcThreeTree/blob/main/docs/webmcp.md" target="_blank" rel="noopener">연동 가이드</a>
     </dialog>
     <dialog id="rigDialog" aria-labelledby="rigTitle">
       <div>
-        <h2 id="rigTitle">@Waypoints Skeletal mesh <span id="rigName"></span></h2>
-        <button id="rigClose" aria-label="Close skeletal mesh export">@X</button>
+        <h2 id="rigTitle">@Waypoints 스켈레탈 메시 <span id="rigName"></span></h2>
+        <button id="rigClose" aria-label="스켈레탈 메시 내보내기 닫기">@X</button>
       </div>
       <div class="rigLayout">
         <div class="rigPreview">
           <div class="rigBar">
-            <select id="rigCount" aria-label="Preview instances">
-              <option value="1">1 instance</option>
-              <option value="3">3 instances</option>
-              <option value="9">9 instances</option>
+            <select id="rigCount" aria-label="인스턴스 미리보기">
+              <option value="1">인스턴스 1개</option>
+              <option value="3">인스턴스 3개</option>
+              <option value="9">인스턴스 9개</option>
             </select>
-            <button id="rigBones" aria-pressed="true">@GitFork Bones</button>
-            <button id="rigPush" title="Push the centre plant">@MoveHorizontal Push</button>
-            <button id="rigPause" aria-label="Pause motion">@Pause</button>
+            <button id="rigBones" aria-pressed="true">@GitFork 본</button>
+            <button id="rigPush" title="가운데 식물 밀기">@MoveHorizontal 밀기</button>
+            <button id="rigPause" aria-label="움직임 일시 정지">@Pause</button>
           </div>
-          <div id="rigView" aria-label="Interactive skeletal preview" aria-describedby="rigHelp"></div>
+          <div id="rigView" aria-label="스켈레톤 조작 미리보기" aria-describedby="rigHelp"></div>
           <div id="rigStats" aria-live="polite"></div>
-          <div id="rigHelp">Drag a branch to bend it. Drag the background to orbit.</div>
+          <div id="rigHelp">가지를 드래그하면 휘어집니다. 배경을 드래그하면 시점이 회전합니다.</div>
         </div>
         <div class="rigOptions">
-          <label>Mesh detail
+          <label>메시 세부 수준
             <select id="rigDetail">
-              <option value="full">Full</option>
-              <option value="game">Game</option>
-              <option value="mobile">Mobile</option>
+              <option value="full">최고 품질</option>
+              <option value="game">게임용</option>
+              <option value="mobile">모바일</option>
             </select>
           </label>
-          <label id="rigBudgetRow">Bone budget
+          <label id="rigBudgetRow">본 개수 제한
             <select id="rigBudget">
               <option>16</option>
               <option>32</option>
@@ -607,82 +607,82 @@
               <option>256</option>
             </select>
           </label>
-          <div id="rigStem" hidden>Skeleton <span>6 bones · stem</span></div>
-          <h3>@Wind Wind and contact</h3>
-          <label>Strength<input id="rigStrength" type="range" min="0" max="200" value="70" /><output for="rigStrength"></output></label>
-          <label>Speed<input id="rigSpeed" type="range" min="0.1" max="4" step="0.1" value="1" /><output for="rigSpeed"></output></label>
-          <label>Direction<input id="rigDirection" type="range" min="0" max="360" step="5" value="0" /><output for="rigDirection"></output></label>
-          <label title="Contact radius as a percentage of plant height">Push radius<input id="rigRadius" type="range" min="5" max="70" value="28" /><output for="rigRadius"></output></label>
+          <div id="rigStem" hidden>스켈레톤 <span>본 6개 · 줄기</span></div>
+          <h3>@Wind 바람 및 접촉</h3>
+          <label>강도<input id="rigStrength" type="range" min="0" max="200" value="70" /><output for="rigStrength"></output></label>
+          <label>속도<input id="rigSpeed" type="range" min="0.1" max="4" step="0.1" value="1" /><output for="rigSpeed"></output></label>
+          <label>방향<input id="rigDirection" type="range" min="0" max="360" step="5" value="0" /><output for="rigDirection"></output></label>
+          <label title="식물 높이에 대한 접촉 반경 비율">밀기 반경<input id="rigRadius" type="range" min="5" max="70" value="28" /><output for="rigRadius"></output></label>
           <div class="rigFile">
-            <label>File format<select id="rigFormat"><option value="glb">GLB</option><option value="gltf">glTF</option></select></label>
-            <label><input id="rigClip" type="checkbox" checked />Include wind loop <span id="rigDuration"></span></label>
-            <p>Exports one skinned model. Instance placement and contact stay in the preview.</p>
+            <label>파일 형식<select id="rigFormat"><option value="glb">GLB</option><option value="gltf">glTF</option></select></label>
+            <label><input id="rigClip" type="checkbox" checked />반복 바람 애니메이션 포함 <span id="rigDuration"></span></label>
+            <p>스킨이 적용된 모델 하나를 내보냅니다. 인스턴스 배치와 접촉은 미리보기에서만 사용됩니다.</p>
             <div id="rigError" role="alert" hidden></div>
-            <button class="primary" id="rigDownload">@Download <span>Download GLB</span></button>
+            <button class="primary" id="rigDownload">@Download <span>GLB 다운로드</span></button>
           </div>
         </div>
       </div>
     </dialog>
     <dialog id="robloxDialog" aria-labelledby="robloxTitle">
       <div>
-        <h2 id="robloxTitle">@Boxes Export to Roblox Studio</h2>
-        <button id="robloxClose" aria-label="Close Roblox export">@X</button>
+        <h2 id="robloxTitle">@Boxes Roblox Studio로 내보내기</h2>
+        <button id="robloxClose" aria-label="Roblox 내보내기 닫기">@X</button>
       </div>
       <div class="rbxLayout">
         <div class="rbxVisual">
           <strong id="robloxName"></strong>
-          <div id="robloxView" role="img" aria-label="Rotatable model preview" title="Drag to rotate. Scroll or pinch to zoom."></div>
+          <div id="robloxView" role="img" aria-label="회전 가능한 모델 미리보기" title="드래그해서 돌리고, 스크롤하거나 두 손가락으로 확대·축소하세요."></div>
           <div id="robloxStats" aria-live="polite"></div>
         </div>
         <div class="rbxOptions">
-          <div class="rbxFormats" role="group" aria-label="Roblox format">
-            <button id="robloxGlb" aria-pressed="true">@Box Textured mesh <small>GLB</small></button>
-            <button id="robloxXml" aria-pressed="false">@Boxes Editable blocks <small>RBXMX</small></button>
+          <div class="rbxFormats" role="group" aria-label="Roblox 형식">
+            <button id="robloxGlb" aria-pressed="true">@Box 텍스처가 있는 메시 <small>GLB</small></button>
+            <button id="robloxXml" aria-pressed="false">@Boxes 편집 가능한 블록 <small>RBXMX</small></button>
           </div>
-          <label id="robloxMeshRow">Mesh detail
+          <label id="robloxMeshRow">메시 세부 수준
             <select id="robloxDetail">
-              <option value="full">Full</option>
-              <option value="game">Game</option>
-              <option value="mobile">Mobile</option>
+              <option value="full">최고 품질</option>
+              <option value="game">게임용</option>
+              <option value="mobile">모바일</option>
             </select>
           </label>
-          <label id="robloxBlockRow" hidden>Block detail
+          <label id="robloxBlockRow" hidden>블록 세부 수준
             <select id="robloxGrid">
-              <option value="12">Coarse · 12</option>
-              <option value="18">Medium · 18</option>
-              <option value="24" selected>Fine · 24</option>
-              <option value="32">Finer · 32</option>
-              <option value="40">Finest · 40</option>
+              <option value="12">거칠게 · 12</option>
+              <option value="18">보통 · 18</option>
+              <option value="24" selected>세밀하게 · 24</option>
+              <option value="32">더 세밀하게 · 32</option>
+              <option value="40">가장 세밀하게 · 40</option>
             </select>
           </label>
-          <label>Scale
+          <label>크기 배율
             <select id="robloxScale">
               <option value="0.25">25%</option><option value="0.5">50%</option>
-              <option value="1" selected>100% · True size</option>
+              <option value="1" selected>100% · 원래 크기</option>
               <option value="2">200%</option><option value="4">400%</option>
             </select>
           </label>
-          <label id="robloxCollisionRow" hidden>Block collisions<input id="robloxCollision" type="checkbox" /></label>
+          <label id="robloxCollisionRow" hidden>블록 충돌<input id="robloxCollision" type="checkbox" /></label>
           <div id="robloxMeshHelp" class="rbxHelp">
-            <p>Includes textures and vertex colours. Each MeshPart has up to 20,000 triangles.</p>
-            <p>Use <b>File → Import</b>. Set units to <b>Studs</b>, enable <b>Anchored</b> and leave <b>Merge Meshes</b> off.</p>
+            <p>텍스처와 정점 색상을 포함합니다. MeshPart 하나당 삼각형을 최대 20,000개 사용합니다.</p>
+            <p><b>File → Import</b>를 선택하세요. 단위는 <b>Studs</b>로 설정하고, <b>Anchored</b>는 켜고 <b>Merge Meshes</b>는 끄세요.</p>
           </div>
           <div id="robloxBlockHelp" class="rbxHelp" hidden>
-            <p>Builds a blocky version from anchored, coloured parts. No scripts or uploads required.</p>
-            <p>Right-click <b>Workspace</b> in Studio, then choose <b>Insert → Import Roblox Model</b>.</p>
+            <p>고정된 색상 파트로 블록 모델을 만듭니다. 스크립트나 업로드가 필요하지 않습니다.</p>
+            <p>Studio에서 <b>Workspace</b>를 우클릭한 후 <b>Insert → Import Roblox Model</b>을 선택하세요.</p>
           </div>
           <div id="robloxError" role="alert" hidden></div>
-          <button class="primary" id="robloxDownload">@Download <span>Download GLB</span></button>
+          <button class="primary" id="robloxDownload">@Download <span>GLB 다운로드</span></button>
         </div>
       </div>
     </dialog>
     <dialog id="zoom">
       <div>
-        <h2 id="mapName">Texture</h2>
-        <button id="closeZoom" title="Close">@X</button>
+        <h2 id="mapName">텍스처</h2>
+        <button id="closeZoom" title="닫기">@X</button>
       </div>
       <div id="mapView"></div>
-      <button class="primary" id="mapDownload">@Download Download PNG</button>
+      <button class="primary" id="mapDownload">@Download PNG 다운로드</button>
     </dialog>
     <script type="module" src="./app.js"></script>
   </body>
